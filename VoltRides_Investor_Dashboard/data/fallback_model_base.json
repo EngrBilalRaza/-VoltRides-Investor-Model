@@ -1,0 +1,688 @@
+{
+  "source_file": "VoltRides_Plant_Master_v4_10_July_2026.xlsx",
+  "source_cells": {
+    "annual_build_volume": "'12. Costing Inputs'!C7",
+    "saleable_yield": "'12. Costing Inputs'!C8",
+    "design_capacity": "'12. Costing Inputs'!C10",
+    "wacc": "'12. Costing Inputs'!C15",
+    "sga_per_bike": "'12. Costing Inputs'!C19",
+    "warranty_per_bike": "'12. Costing Inputs'!C20",
+    "manufacturer_markup": "'12. Costing Inputs'!C21",
+    "dealer_markup": "'12. Costing Inputs'!C22",
+    "gst": "'12. Costing Inputs'!C23",
+    "maintenance_rate": "'12. Costing Inputs'!C27",
+    "insurance_rate": "'12. Costing Inputs'!C28",
+    "inbound_freight_rate": "'12. Costing Inputs'!C29",
+    "benchmark_retail_price": "'12. Costing Inputs'!C33",
+    "target_margin": "'12. Costing Inputs'!C34",
+    "batch_size": "'12. Costing Inputs'!C40",
+    "batches_per_year": "'12. Costing Inputs'!C41",
+    "build_window_months": "'12. Costing Inputs'!C42",
+    "working_days_per_month": "'12. Costing Inputs'!C43",
+    "takt_minutes": "'12. Costing Inputs'!C45",
+    "shift_minutes": "'12. Costing Inputs'!C44 × C45",
+    "project_capex": "'10. CapEx Summary'!D14",
+    "equipment_capex": "'10. CapEx Summary'!D8",
+    "recovery_years": "'13. CapEx Recovery'!C8",
+    "annual_labour": "'7. Labour Cost'!G60",
+    "annual_opex": "'14. Operating Cost (OPEX)'!D20"
+  },
+  "global": {
+    "annual_build_volume": 600.0,
+    "saleable_yield": 0.97,
+    "design_capacity": 5000.0,
+    "wacc": 0.2,
+    "sga_per_bike": 8000.0,
+    "warranty_per_bike": 4000.0,
+    "manufacturer_markup": 0.12,
+    "dealer_markup": 0.08,
+    "gst": 0.01,
+    "maintenance_rate": 0.03,
+    "insurance_rate": 0.015,
+    "inbound_freight_rate": 0.08,
+    "benchmark_retail_price": 350000.0,
+    "target_margin": 0.12,
+    "batch_size": 100.0,
+    "batches_per_year": 6.0,
+    "build_window_months": 2.0,
+    "working_days_per_month": 25.0,
+    "bikes_per_day": 2.0,
+    "takt_minutes": 240.0,
+    "shift_minutes": 480.0
+  },
+  "capex": {
+    "project_total": 20628000.0,
+    "equipment_subtotal": 14628000.0,
+    "recovery_years": 10.0,
+    "lines": [
+      {
+        "name": "Quoted equipment (AIT)-Machinary ",
+        "amount": 11278000.0,
+        "note": "Quote F18-1109B-176",
+        "source": "'10. CapEx Summary'!D6"
+      },
+      {
+        "name": "Additional equipment-Site work",
+        "amount": 3350000.0,
+        "note": "Items beyond AIT scope",
+        "source": "'10. CapEx Summary'!D7"
+      },
+      {
+        "name": "Civil works (site prep, flooring, partitions, paint, plumbing)",
+        "amount": 5000000.0,
+        "note": "TBD — civil contractor quote. Leased ready shed can cut this materially; biggest remaining CapEx lever.",
+        "source": "'10. CapEx Summary'!D9"
+      },
+      {
+        "name": "Electrical works (power supply, DBs, cabling, lights, fans)",
+        "amount": 1000000.0,
+        "note": "TBD — required per AIT quote exclusions",
+        "source": "'10. CapEx Summary'!D10"
+      },
+      {
+        "name": "Land / building (lease deposit or purchase)",
+        "amount": 0.0,
+        "note": "TBD — own or rent. For a leased ready shed, land CapEx ≈ 0 (deposit in working capital)",
+        "source": "'10. CapEx Summary'!D11"
+      },
+      {
+        "name": "Working capital (initial inventory, 1-month opex)",
+        "amount": 0.0,
+        "note": "★ Batch-1 working capital ≈ 100 × material cost ≈ PKR 28.5M is the dominant cash need — fund via vendor credit / advance. Left 0 here to avoid distorting per-bike capital recovery (materials already counted as variable cost).",
+        "source": "'10. CapEx Summary'!D12"
+      },
+      {
+        "name": "Other (regulatory, training, launch contingency)",
+        "amount": 0.0,
+        "note": "TBD",
+        "source": "'10. CapEx Summary'!D13"
+      }
+    ]
+  },
+  "opex": {
+    "annual_total": 13508260.0,
+    "lines": [
+      {
+        "name": "Electricity (power)",
+        "amount": 3600000.0,
+        "basis": "Input",
+        "note": "Connected load × tariff × hours — verify with DISCO bill",
+        "variable_share": 0.7,
+        "source": "'14. Operating Cost (OPEX)'!D6"
+      },
+      {
+        "name": "Gas / fuel (paint ovens, heat chambers)",
+        "amount": 1200000.0,
+        "basis": "Input",
+        "note": "Burners on phosphate/baking ovens",
+        "variable_share": 0.8,
+        "source": "'14. Operating Cost (OPEX)'!D7"
+      },
+      {
+        "name": "Water",
+        "amount": 0.0,
+        "basis": "Input",
+        "note": "Process + sanitary",
+        "variable_share": 0.8,
+        "source": "'14. Operating Cost (OPEX)'!D8"
+      },
+      {
+        "name": "Paint, phosphate & finishing chemicals",
+        "amount": 1500000.0,
+        "basis": "Input",
+        "note": "Consumable — scales with volume",
+        "variable_share": 1.0,
+        "source": "'14. Operating Cost (OPEX)'!D9"
+      },
+      {
+        "name": "Welding consumables (wire / gas)",
+        "amount": 360000.0,
+        "basis": "Input",
+        "note": "Weld shop",
+        "variable_share": 1.0,
+        "source": "'14. Operating Cost (OPEX)'!D10"
+      },
+      {
+        "name": "Packaging & dispatch consumables",
+        "amount": 500000.0,
+        "basis": "Input",
+        "note": "Cartons, foam, straps",
+        "variable_share": 1.0,
+        "source": "'14. Operating Cost (OPEX)'!D11"
+      },
+      {
+        "name": "Maintenance & spares",
+        "amount": 438840.0,
+        "basis": "% of equip. CapEx",
+        "note": "Driver on Sheet 12 (default 3%)",
+        "variable_share": 0.3,
+        "source": "'14. Operating Cost (OPEX)'!D12"
+      },
+      {
+        "name": "Building rent / lease",
+        "amount": 3600000.0,
+        "basis": "Input",
+        "note": "PKR 300k/mo placeholder. Set 0 if owned (land in CapEx instead)",
+        "variable_share": 0.0,
+        "source": "'14. Operating Cost (OPEX)'!D13"
+      },
+      {
+        "name": "Insurance (plant, inventory, WC)",
+        "amount": 309420.0,
+        "basis": "% of total CapEx",
+        "note": "Driver on Sheet 12 (default 1.5%)",
+        "variable_share": 0.0,
+        "source": "'14. Operating Cost (OPEX)'!D14"
+      },
+      {
+        "name": "IT, telecom & software (incl. ERP AMC)",
+        "amount": 600000.0,
+        "basis": "Input",
+        "note": "Annual maintenance/licences",
+        "variable_share": 0.1,
+        "source": "'14. Operating Cost (OPEX)'!D15"
+      },
+      {
+        "name": "Office, admin, travel, professional fees",
+        "amount": 900000.0,
+        "basis": "Input",
+        "note": "Audit, legal, sundries",
+        "variable_share": 0.1,
+        "source": "'14. Operating Cost (OPEX)'!D16"
+      },
+      {
+        "name": "Inbound freight & clearing (if not in BOM)",
+        "amount": 0.0,
+        "basis": "Input",
+        "note": "Avoid double-count with BOM freight",
+        "variable_share": 1.0,
+        "source": "'14. Operating Cost (OPEX)'!D17"
+      },
+      {
+        "name": "Scrap / rework allowance (non-material)",
+        "amount": 300000.0,
+        "basis": "Input",
+        "note": "Labour/energy on rework",
+        "variable_share": 1.0,
+        "source": "'14. Operating Cost (OPEX)'!D18"
+      },
+      {
+        "name": "Contingency / other",
+        "amount": 200000.0,
+        "basis": "Input",
+        "note": "Buffer",
+        "variable_share": 0.2,
+        "source": "'14. Operating Cost (OPEX)'!D19"
+      }
+    ]
+  },
+  "labour": {
+    "annual_total": 13800000.0,
+    "roles": [
+      {
+        "role": "Main Line · Worker A (MA-01/02/03/05)",
+        "skill": "Semi-skilled",
+        "base_count": 1.0,
+        "monthly_rate": 45000.0,
+        "notes": "Walking worker",
+        "count_source": "'7. Labour Cost'!E27",
+        "rate_source": "'7. Labour Cost'!F27"
+      },
+      {
+        "role": "Main Line · (spare slot)",
+        "skill": "Semi-skilled",
+        "base_count": 0.0,
+        "monthly_rate": 45000.0,
+        "notes": "Walking worker",
+        "count_source": "'7. Labour Cost'!E28",
+        "rate_source": "'7. Labour Cost'!F28"
+      },
+      {
+        "role": "Main Line · Worker C (MA-04 ★)",
+        "skill": "Skilled",
+        "base_count": 1.0,
+        "monthly_rate": 65000.0,
+        "notes": "★ Sub-assy convergence",
+        "count_source": "'7. Labour Cost'!E29",
+        "rate_source": "'7. Labour Cost'!F29"
+      },
+      {
+        "role": "Main Line · MA-06 covered by QC Inspector",
+        "skill": "Senior",
+        "base_count": 0.0,
+        "monthly_rate": 90000.0,
+        "notes": "Test bench / OQC done by QC Inspector (row 15)",
+        "count_source": "'7. Labour Cost'!E30",
+        "rate_source": "'7. Labour Cost'!F30"
+      },
+      {
+        "role": "Sub-Assembly — Semi-skilled (×3)",
+        "skill": "Semi-skilled",
+        "base_count": 3.0,
+        "monthly_rate": 45000.0,
+        "notes": "SA-01,02,05,06,07,09 shared across 3 workers",
+        "count_source": "'7. Labour Cost'!E31",
+        "rate_source": "'7. Labour Cost'!F31"
+      },
+      {
+        "role": "Sub-Assembly — Skilled (SA-04)",
+        "skill": "Skilled",
+        "base_count": 1.0,
+        "monthly_rate": 65000.0,
+        "notes": "Front electrical",
+        "count_source": "'7. Labour Cost'!E32",
+        "rate_source": "'7. Labour Cost'!F32"
+      },
+      {
+        "role": "Sub-Assembly — Skilled (battery/electronics)",
+        "skill": "Skilled",
+        "base_count": 0.0,
+        "monthly_rate": 65000.0,
+        "notes": "Folded into 1 skilled sub-assy worker (row 32)",
+        "count_source": "'7. Labour Cost'!E33",
+        "rate_source": "'7. Labour Cost'!F33"
+      },
+      {
+        "role": "Material Handler / Kitting",
+        "skill": "Unskilled",
+        "base_count": 0.0,
+        "monthly_rate": 40000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E34",
+        "rate_source": "'7. Labour Cost'!F34"
+      },
+      {
+        "role": "Line Supervisor",
+        "skill": "Senior",
+        "base_count": 0.0,
+        "monthly_rate": 90000.0,
+        "notes": "1 per zone (Sub-Assy / ML / Pre-Proc / FG)",
+        "count_source": "'7. Labour Cost'!E35",
+        "rate_source": "'7. Labour Cost'!F35"
+      },
+      {
+        "role": "Welder",
+        "skill": "Skilled",
+        "base_count": 1.0,
+        "monthly_rate": 65000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E36",
+        "rate_source": "'7. Labour Cost'!F36"
+      },
+      {
+        "role": "Welder helper",
+        "skill": "Unskilled",
+        "base_count": 0.0,
+        "monthly_rate": 40000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E37",
+        "rate_source": "'7. Labour Cost'!F37"
+      },
+      {
+        "role": "Painter",
+        "skill": "Skilled",
+        "base_count": 1.0,
+        "monthly_rate": 65000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E38",
+        "rate_source": "'7. Labour Cost'!F38"
+      },
+      {
+        "role": "Paint helper",
+        "skill": "Unskilled",
+        "base_count": 0.0,
+        "monthly_rate": 40000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E39",
+        "rate_source": "'7. Labour Cost'!F39"
+      },
+      {
+        "role": "Frame Tagger",
+        "skill": "Semi-skilled",
+        "base_count": 0.0,
+        "monthly_rate": 45000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E40",
+        "rate_source": "'7. Labour Cost'!F40"
+      },
+      {
+        "role": "QC Inspector",
+        "skill": "Skilled",
+        "base_count": 1.0,
+        "monthly_rate": 65000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E41",
+        "rate_source": "'7. Labour Cost'!F41"
+      },
+      {
+        "role": "Mechanical Technician",
+        "skill": "Skilled",
+        "base_count": 0.0,
+        "monthly_rate": 65000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E42",
+        "rate_source": "'7. Labour Cost'!F42"
+      },
+      {
+        "role": "Electrical Technician",
+        "skill": "Skilled",
+        "base_count": 0.0,
+        "monthly_rate": 65000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E43",
+        "rate_source": "'7. Labour Cost'!F43"
+      },
+      {
+        "role": "Stores In-charge",
+        "skill": "Semi-skilled",
+        "base_count": 1.0,
+        "monthly_rate": 45000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E44",
+        "rate_source": "'7. Labour Cost'!F44"
+      },
+      {
+        "role": "Stores Helper",
+        "skill": "Unskilled",
+        "base_count": 0.0,
+        "monthly_rate": 40000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E45",
+        "rate_source": "'7. Labour Cost'!F45"
+      },
+      {
+        "role": "Plant Manager",
+        "skill": "Professional",
+        "base_count": 1.0,
+        "monthly_rate": 250000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E46",
+        "rate_source": "'7. Labour Cost'!F46"
+      },
+      {
+        "role": "Production Manager",
+        "skill": "Professional",
+        "base_count": 0.0,
+        "monthly_rate": 250000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E47",
+        "rate_source": "'7. Labour Cost'!F47"
+      },
+      {
+        "role": "Quality Manager",
+        "skill": "Professional",
+        "base_count": 0.0,
+        "monthly_rate": 220000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E48",
+        "rate_source": "'7. Labour Cost'!F48"
+      },
+      {
+        "role": "Industrial / Production Engineer",
+        "skill": "Professional",
+        "base_count": 0.0,
+        "monthly_rate": 150000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E49",
+        "rate_source": "'7. Labour Cost'!F49"
+      },
+      {
+        "role": "Maintenance Engineer",
+        "skill": "Professional",
+        "base_count": 1.0,
+        "monthly_rate": 150000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E50",
+        "rate_source": "'7. Labour Cost'!F50"
+      },
+      {
+        "role": "Supply Chain Manager",
+        "skill": "Professional",
+        "base_count": 0.0,
+        "monthly_rate": 150000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E51",
+        "rate_source": "'7. Labour Cost'!F51"
+      },
+      {
+        "role": "HR & Admin Officer",
+        "skill": "Professional",
+        "base_count": 1.0,
+        "monthly_rate": 120000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E52",
+        "rate_source": "'7. Labour Cost'!F52"
+      },
+      {
+        "role": "Finance / Accounts",
+        "skill": "Professional",
+        "base_count": 0.0,
+        "monthly_rate": 150000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E53",
+        "rate_source": "'7. Labour Cost'!F53"
+      },
+      {
+        "role": "Safety Officer (EHS)",
+        "skill": "Professional",
+        "base_count": 0.0,
+        "monthly_rate": 100000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E54",
+        "rate_source": "'7. Labour Cost'!F54"
+      },
+      {
+        "role": "Security Guards",
+        "skill": "Unskilled",
+        "base_count": 1.0,
+        "monthly_rate": 40000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E55",
+        "rate_source": "'7. Labour Cost'!F55"
+      },
+      {
+        "role": "Housekeeping",
+        "skill": "Unskilled",
+        "base_count": 1.0,
+        "monthly_rate": 40000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E56",
+        "rate_source": "'7. Labour Cost'!F56"
+      },
+      {
+        "role": "Driver",
+        "skill": "Unskilled",
+        "base_count": 0.0,
+        "monthly_rate": 40000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E57",
+        "rate_source": "'7. Labour Cost'!F57"
+      },
+      {
+        "role": "Receptionist / Office Asst.",
+        "skill": "Semi-skilled",
+        "base_count": 0.0,
+        "monthly_rate": 45000.0,
+        "notes": "",
+        "count_source": "'7. Labour Cost'!E58",
+        "rate_source": "'7. Labour Cost'!F58"
+      }
+    ]
+  },
+  "operations": {
+    "subassembly": [
+      {
+        "station": "SA-01",
+        "description": "Main Frame Assembly",
+        "skill": "Semi-skilled",
+        "worker": "Sub-Wkr 1",
+        "minutes": 45.0,
+        "source": "'4. Sub-Assemblies'!G6"
+      },
+      {
+        "station": "SA-02",
+        "description": "Wheel & Motor Assembly",
+        "skill": "Semi-skilled",
+        "worker": "Sub-Wkr 1",
+        "minutes": 45.0,
+        "source": "'4. Sub-Assemblies'!G7"
+      },
+      {
+        "station": "SA-03",
+        "description": "Front Fork Assembly ",
+        "skill": "Semi-skilled",
+        "worker": "Sub-Wkr 2",
+        "minutes": 30.0,
+        "source": "'4. Sub-Assemblies'!G8"
+      },
+      {
+        "station": "SA-04",
+        "description": "Front Electronics Assembly",
+        "skill": "Semi-skilled",
+        "worker": "Sub-Wkr 2",
+        "minutes": 45.0,
+        "source": "'4. Sub-Assemblies'!G9"
+      },
+      {
+        "station": "SA-05",
+        "description": "Handlebar Assembly",
+        "skill": "Semi-skilled",
+        "worker": "Sub-Wkr 3",
+        "minutes": 30.0,
+        "source": "'4. Sub-Assemblies'!G10"
+      },
+      {
+        "station": "SA-06",
+        "description": "Cover & Carrier Assembly",
+        "skill": "Semi-skilled",
+        "worker": "Sub-Wkr 3",
+        "minutes": 45.0,
+        "source": "'4. Sub-Assemblies'!G11"
+      },
+      {
+        "station": "SA-07",
+        "description": "Side Cover Assembly",
+        "skill": "Semi-skilled",
+        "worker": "Sub-Wkr 4",
+        "minutes": 30.0,
+        "source": "'4. Sub-Assemblies'!G12"
+      },
+      {
+        "station": "SA-08",
+        "description": "Battery Box Assembly",
+        "skill": "Skilled",
+        "worker": "Sub-Wkr 2 ★",
+        "minutes": 50.0,
+        "source": "'4. Sub-Assemblies'!G13"
+      },
+      {
+        "station": "SA-09",
+        "description": "Tank  Assembly",
+        "skill": "Semi-skilled",
+        "worker": "Sub-Wkr 4",
+        "minutes": 45.0,
+        "source": "'4. Sub-Assemblies'!G14"
+      }
+    ],
+    "mainline": [
+      {
+        "station": "MA-01",
+        "description": "Chassis and Suspension Assembly",
+        "skill": "Semi-skilled",
+        "worker": "Worker A",
+        "minutes": 15.0,
+        "source": "'5. Main Assembly Line'!G6"
+      },
+      {
+        "station": "MA-02",
+        "description": "Electronics Assembly",
+        "skill": "Semi-skilled",
+        "worker": "Worker A",
+        "minutes": 20.0,
+        "source": "'5. Main Assembly Line'!G7"
+      },
+      {
+        "station": "MA-03",
+        "description": "Center Body Assembly",
+        "skill": "Semi-skilled",
+        "worker": "Worker A",
+        "minutes": 20.0,
+        "source": "'5. Main Assembly Line'!G8"
+      },
+      {
+        "station": "MA-04",
+        "description": "Tank & Battery Assembly",
+        "skill": "Skilled",
+        "worker": "Worker C",
+        "minutes": 15.0,
+        "source": "'5. Main Assembly Line'!G9"
+      },
+      {
+        "station": "MA-05",
+        "description": "Quality Testing ",
+        "skill": "Semi-skilled",
+        "worker": "Worker A",
+        "minutes": 15.0,
+        "source": "'5. Main Assembly Line'!G10"
+      },
+      {
+        "station": "MA-06",
+        "description": "Test Bench",
+        "skill": "Skilled",
+        "worker": "QC Inspector",
+        "minutes": 15.0,
+        "source": "'5. Main Assembly Line'!G11"
+      }
+    ],
+    "working_days_per_month": 25.0,
+    "shift_minutes": 480.0
+  },
+  "bom": {
+    "X1": {
+      "base_fx": 280.0,
+      "tiers": {
+        "100": {
+          "post_tax_usd": 941.4699999999999,
+          "material_pkr_cached": 284700.528,
+          "source_usd": "'15. X1 BOM (Material)'!F14",
+          "source_pkr": "'15. X1 BOM (Material)'!F17"
+        },
+        "500": {
+          "post_tax_usd": 910.91,
+          "material_pkr_cached": 275459.184,
+          "source_usd": "'15. X1 BOM (Material)'!H14",
+          "source_pkr": "'15. X1 BOM (Material)'!H17"
+        },
+        "1000": {
+          "post_tax_usd": 880.48,
+          "material_pkr_cached": 266257.152,
+          "source_usd": "'15. X1 BOM (Material)'!J14",
+          "source_pkr": "'15. X1 BOM (Material)'!J17"
+        }
+      }
+    },
+    "X7": {
+      "base_fx": 280.0,
+      "tiers": {
+        "100": {
+          "post_tax_usd": 1133.33,
+          "material_pkr_cached": 342718.99199999997,
+          "source_usd": "'15.1 X7- BOM (Material) '!F14",
+          "source_pkr": "'15.1 X7- BOM (Material) '!F17"
+        },
+        "500": {
+          "post_tax_usd": 1091.6399999999999,
+          "material_pkr_cached": 330111.9359999999,
+          "source_usd": "'15.1 X7- BOM (Material) '!H14",
+          "source_pkr": "'15.1 X7- BOM (Material) '!H17"
+        },
+        "1000": {
+          "post_tax_usd": 1061.21,
+          "material_pkr_cached": 320909.904,
+          "source_usd": "'15.1 X7- BOM (Material) '!J14",
+          "source_pkr": "'15.1 X7- BOM (Material) '!J17"
+        }
+      }
+    }
+  }
+}
